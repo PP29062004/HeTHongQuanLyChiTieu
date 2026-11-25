@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Localization;
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using QLTCCN.Models.Data;
@@ -59,28 +59,52 @@ using (var scope = app.Services.CreateScope())
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
-    if (!await roleManager.RoleExistsAsync("Admin"))
+    foreach (var role in new[] { "Admin", "Customer" })
     {
-        await roleManager.CreateAsync(new IdentityRole("Admin"));
-    }
-
-    if (!await roleManager.RoleExistsAsync("Customer"))
-    {
-        await roleManager.CreateAsync(new IdentityRole("Customer"));
-    }
-
-    var adminEmail = "admin@gmail.com";
-    var adminUser = await userManager.FindByEmailAsync(adminEmail);
-    if (adminUser == null)
-    {
-        adminUser = new ApplicationUser
+        if (!await roleManager.RoleExistsAsync(role))
         {
-            UserName = adminEmail,
-            Email = adminEmail,
-            FullName = "Quản trị viên"
-        };
-        await userManager.CreateAsync(adminUser, "Admin@123");
-        await userManager.AddToRoleAsync(adminUser, "Admin");
+            EnsureIdentitySuccess(await roleManager.CreateAsync(new IdentityRole(role)));
+        }
+    }
+
+    var adminEmail = app.Configuration["SeedAdmin:Email"];
+    var adminPassword = app.Configuration["SeedAdmin:Password"];
+    if (string.IsNullOrWhiteSpace(adminEmail) != string.IsNullOrWhiteSpace(adminPassword))
+    {
+        throw new InvalidOperationException("Configure both SeedAdmin:Email and SeedAdmin:Password to create an administrator.");
+    }
+
+    if (!string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPassword))
+    {
+        var adminUser = await userManager.FindByNameAsync(adminEmail);
+        if (adminUser == null)
+        {
+            adminUser = new ApplicationUser
+            {
+                UserName = adminEmail,
+                Email = adminEmail,
+                FullName = "ViSmart Administrator"
+            };
+            EnsureIdentitySuccess(await userManager.CreateAsync(adminUser, adminPassword));
+        }
+
+        if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
+        {
+            if (!await userManager.CheckPasswordAsync(adminUser, adminPassword))
+            {
+                throw new InvalidOperationException("The administrator username is already in use and the configured password does not match.");
+            }
+
+            EnsureIdentitySuccess(await userManager.AddToRoleAsync(adminUser, "Admin"));
+        }
     }
 }
 app.Run();
+
+static void EnsureIdentitySuccess(IdentityResult result)
+{
+    if (!result.Succeeded)
+    {
+        throw new InvalidOperationException(string.Join(" ", result.Errors.Select(error => error.Description)));
+    }
+}

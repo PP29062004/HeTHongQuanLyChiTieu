@@ -14,18 +14,23 @@ namespace QLTCCN.Services
     public class ExchangeRateService : IExchangeRateService
     {
         private readonly HttpClient _httpClient;
-        private readonly string _apiKey;
+        private readonly string? _apiKey;
         private readonly string _baseUrl;
 
         public ExchangeRateService(HttpClient httpClient, IConfiguration configuration)
         {
             _httpClient = httpClient;
-            _apiKey = configuration["ExchangeRateApi:ApiKey"] ?? throw new ArgumentNullException(nameof(configuration), "API key is missing in configuration.");
+            _apiKey = configuration["ExchangeRateApi:ApiKey"];
             _baseUrl = configuration["ExchangeRateApi:BaseUrl"] ?? throw new ArgumentNullException(nameof(configuration), "Base URL is missing in configuration.");
         }
 
         public async Task<Dictionary<string, decimal>> GetExchangeRatesAsync(string baseCurrency)
         {
+            if (string.IsNullOrWhiteSpace(_apiKey))
+            {
+                throw new InvalidOperationException("Tính năng tỷ giá cần khóa ExchangeRateApi:ApiKey.");
+            }
+
             var url = $"{_baseUrl}{_apiKey}/latest/{baseCurrency}";
             var response = await _httpClient.GetAsync(url);
 
