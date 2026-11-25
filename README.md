@@ -22,8 +22,8 @@ ViSmart là ứng dụng web giúp người dùng ghi nhận thu chi, theo dõi 
 
 ## Cách ứng dụng xử lý dữ liệu
 
-- Khi tạo giao dịch, khoản thu làm tăng số dư và khoản chi làm giảm số dư của tài khoản tương ứng. Mã nguồn nằm trong [QuanLyGiaoDichController.cs](Controllers/QuanLyGiaoDichController.cs).
-- Báo cáo lọc giao dịch theo người dùng, tháng và năm, sau đó tính **tiền tiết kiệm trong kỳ = tổng thu − tổng chi**. Mã nguồn nằm trong [BaoCaoController.cs](Controllers/BaoCaoController.cs).
+- Khi tạo giao dịch, khoản thu làm tăng số dư và khoản chi làm giảm số dư của tài khoản tương ứng. Mã nguồn nằm trong [QuanLyGiaoDichController.cs](src/ViSmart.Web/Controllers/QuanLyGiaoDichController.cs).
+- Báo cáo lọc giao dịch theo người dùng, tháng và năm, sau đó tính **tiền tiết kiệm trong kỳ = tổng thu − tổng chi**. Mã nguồn nằm trong [BaoCaoController.cs](src/ViSmart.Web/Controllers/BaoCaoController.cs).
 - ASP.NET Core Identity xác thực người dùng. Các controller quản trị yêu cầu vai trò `Admin`. Xem [sơ đồ kiến trúc và dữ liệu](docs/architecture.md).
 
 ## Chạy trên máy
@@ -34,13 +34,18 @@ ViSmart là ứng dụng web giúp người dùng ghi nhận thu chi, theo dõi 
 git clone https://github.com/PP29062004/QLTCN_ViSmart.git
 cd QLTCN_ViSmart
 dotnet tool restore
+cd src/ViSmart.Web
 dotnet ef database update
-dotnet run --project QLTCCN.csproj --launch-profile http
+dotnet run --launch-profile http
 ```
 
 Mở [http://localhost:5253](http://localhost:5253) và dùng **Đăng ký** để tạo tài khoản người dùng.
 
+Nếu dùng Visual Studio, mở solution [ViSmart.sln](ViSmart.sln) ở thư mục gốc của repository.
+
 ### Cấu hình tùy chọn
+
+Chạy các lệnh cấu hình sau từ thư mục `src/ViSmart.Web`.
 
 Nếu dùng một SQL Server khác, đặt `ConnectionStrings__DefaultConnection` trong biến môi trường của terminal trước khi chạy migration và ứng dụng. Ví dụ PowerShell dưới đây dùng xác thực Windows.
 

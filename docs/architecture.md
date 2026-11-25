@@ -21,15 +21,17 @@ flowchart LR
 
 ## Cấu trúc mã nguồn
 
+Solution [ViSmart.sln](../ViSmart.sln) nằm ở thư mục gốc, cùng với tài liệu trong `docs/`. Ứng dụng web nằm trong [`src/ViSmart.Web/`](../src/ViSmart.Web).
+
 | Thư mục | Vai trò |
 | --- | --- |
-| [`Controllers/`](../Controllers) và [`Views/`](../Views) | Các màn hình và xử lý nghiệp vụ phía người dùng. |
-| [`Areas/Admin/`](../Areas/Admin) | Quản lý người dùng, vai trò và xem dữ liệu tài chính. |
-| [`Models/Data/`](../Models/Data) | Thực thể và ánh xạ quan hệ cho EF Core. |
-| [`Models/ViewModels/`](../Models/ViewModels) | Mô hình dữ liệu phục vụ trang báo cáo. |
-| [`Services/`](../Services) | Tích hợp tỷ giá và kiểm tra ngưỡng Survival Mode. |
-| [`Migrations/`](../Migrations) | Lịch sử thay đổi lược đồ SQL Server. |
-| [`wwwroot/`](../wwwroot) | CSS, JavaScript và các thư viện giao diện. |
+| [`Controllers/`](../src/ViSmart.Web/Controllers) và [`Views/`](../src/ViSmart.Web/Views) | Các màn hình và xử lý nghiệp vụ phía người dùng. |
+| [`Areas/Admin/`](../src/ViSmart.Web/Areas/Admin) | Quản lý người dùng, vai trò và xem dữ liệu tài chính. |
+| [`Models/Data/`](../src/ViSmart.Web/Models/Data) | Thực thể và ánh xạ quan hệ cho EF Core. |
+| [`Models/ViewModels/`](../src/ViSmart.Web/Models/ViewModels) | Mô hình dữ liệu phục vụ trang báo cáo. |
+| [`Services/`](../src/ViSmart.Web/Services) | Tích hợp tỷ giá và kiểm tra ngưỡng Survival Mode. |
+| [`Migrations/`](../src/ViSmart.Web/Migrations) | Lịch sử thay đổi lược đồ SQL Server. |
+| [`wwwroot/`](../src/ViSmart.Web/wwwroot) | CSS, JavaScript và các thư viện giao diện. |
 
 ## Quan hệ dữ liệu chính
 
@@ -49,4 +51,4 @@ erDiagram
     LoaiDauTu ||--o{ DauTu : phan_loai
 ```
 
-[Ánh xạ cơ sở dữ liệu](../Models/Data/ApplicationDbContext.cs) · [Khởi tạo ứng dụng](../Program.cs)
+[Ánh xạ cơ sở dữ liệu](../src/ViSmart.Web/Models/Data/ApplicationDbContext.cs) · [Khởi tạo ứng dụng](../src/ViSmart.Web/Program.cs)

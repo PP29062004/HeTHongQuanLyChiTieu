@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
-      - run: dotnet restore QLTCCN.csproj
-      - run: dotnet build QLTCCN.csproj --configuration Release --no-restore
+      - run: dotnet restore ViSmart.sln
+      - run: dotnet build ViSmart.sln --configuration Release --no-restore

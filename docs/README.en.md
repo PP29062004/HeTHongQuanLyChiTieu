@@ -19,10 +19,13 @@ Install Git, the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0),
 git clone https://github.com/PP29062004/QLTCN_ViSmart.git
 cd QLTCN_ViSmart
 dotnet tool restore
+cd src/ViSmart.Web
 dotnet ef database update
-dotnet run --project QLTCCN.csproj --launch-profile http
+dotnet run --launch-profile http
 ```
 
 Open [http://localhost:5253](http://localhost:5253) and select **Đăng ký** to register. The interface is in Vietnamese. With a zero opening balance, record 8,000,000 VND in income and 350,000 VND in expenses in the same month. The expected closing balance and monthly net savings are both 7,650,000 VND.
+
+For Visual Studio, open [ViSmart.sln](../ViSmart.sln) from the repository root.
 
 To configure the optional admin account and exchange-rate integration, see [local configuration](../README.md#cấu-hình-tùy-chọn).
